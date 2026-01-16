@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+<h1>Admin Dashboard</h1>
+
+<a href="{{ url_for('add_accommodation') }}" class="btn btn-success mb-3">Add New Accommodation</a>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Location</th>
+            <th>Price</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for acc in accommodations %}
+        <tr>
+            <td>{{ acc.name }}</td>
+            <td>{{ acc.location }}</td>
+            <td>${{ acc.price }}</td>
+            <td>
+                <a href="{{ url_for('edit_accommodation', id=acc.id) }}" class="btn btn-sm btn-primary">Edit</a>
+                <a href="{{ url_for('delete_accommodation', id=acc.id) }}" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure?')">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

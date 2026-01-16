@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}{% if accommodation %}Edit{% else %}Add{% endif %} Accommodation{% endblock %}
+
+{% block content %}
+<h1>{% if accommodation %}Edit{% else %}Add{% endif %} Accommodation</h1>
+
+<form method="post">
+    <div class="mb-3">
+        <label for="name" class="form-label">Name</label>
+        <input type="text" class="form-control" id="name" name="name" value="{{ accommodation.name if accommodation else '' }}" required>
+    </div>
+    <div class="mb-3">
+        <label for="location" class="form-label">Location</label>
+        <input type="text" class="form-control" id="location" name="location" value="{{ accommodation.location if accommodation else '' }}" required>
+    </div>
+    <div class="mb-3">
+        <label for="price" class="form-label">Price per Night</label>
+        <input type="number" step="0.01" class="form-control" id="price" name="price" value="{{ accommodation.price if accommodation else '' }}" required>
+    </div>
+    <div class="mb-3">
+        <label for="description" class="form-label">Description</label>
+        <textarea class="form-control" id="description" name="description" rows="3">{{ accommodation.description if accommodation else '' }}</textarea>
+    </div>
+    <div class="mb-3">
+        <label for="image_url" class="form-label">Image URL</label>
+        <input type="url" class="form-control" id="image_url" name="image_url" value="{{ accommodation.image_url if accommodation else '' }}">
+    </div>
+    <button type="submit" class="btn btn-primary">{% if accommodation %}Update{% else %}Add{% endif %} Accommodation</button>
+    <a href="{{ url_for('admin') }}" class="btn btn-secondary">Cancel</a>
+</form>
+{% endblock %}

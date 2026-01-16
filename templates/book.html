@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}Book Accommodation{% endblock %}
+
+{% block content %}
+<h1>Book {{ accommodation.name }}</h1>
+
+<div class="row">
+    <div class="col-md-6">
+        {% if accommodation.image_url %}
+        <img src="{{ accommodation.image_url }}" class="img-fluid" alt="{{ accommodation.name }}">
+        {% endif %}
+        <h3>{{ accommodation.name }}</h3>
+        <p><strong>Location:</strong> {{ accommodation.location }}</p>
+        <p><strong>Price:</strong> ${{ accommodation.price }} per night</p>
+        <p>{{ accommodation.description }}</p>
+    </div>
+    <div class="col-md-6">
+        <form method="post">
+            <div class="mb-3">
+                <label for="guest_name" class="form-label">Full Name</label>
+                <input type="text" class="form-control" id="guest_name" name="guest_name" required>
+            </div>
+            <div class="mb-3">
+                <label for="email" class="form-label">Email</label>
+                <input type="email" class="form-control" id="email" name="email" required>
+            </div>
+            <div class="mb-3">
+                <label for="phone" class="form-label">Phone</label>
+                <input type="tel" class="form-control" id="phone" name="phone">
+            </div>
+            <div class="mb-3">
+                <label for="checkin" class="form-label">Check-in Date</label>
+                <input type="date" class="form-control" id="checkin" name="checkin" required>
+            </div>
+            <div class="mb-3">
+                <label for="checkout" class="form-label">Check-out Date</label>
+                <input type="date" class="form-control" id="checkout" name="checkout" required>
+            </div>
+            <button type="submit" class="btn btn-success">Confirm Booking</button>
+            <a href="{{ url_for('home') }}" class="btn btn-secondary">Cancel</a>
+        </form>
+    </div>
+</div>
+{% endblock %}
